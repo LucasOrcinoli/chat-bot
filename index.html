@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Proveedores - MVL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a8e6cf 0%, #89cff0 50%, #c3b1e1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .chat-container {
+            width: 100%;
+            max-width: 500px;
+            height: 700px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #66bb6a 0%, #42a5f5 100%);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .chat-header h2 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .chat-header p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8fafc;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 16px;
+            border-radius: 18px;
+            max-width: 85%;
+            word-wrap: break-word;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, #66bb6a 0%, #4caf50 100%);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        .bot-message {
+            background: white;
+            color: #333;
+            border: 1px solid #e2e8f0;
+            border-bottom-left-radius: 4px;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .option-button {
+            background: linear-gradient(135deg, #a8e6cf 0%, #89cff0 100%);
+            border: 2px solid #66bb6a;
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: left;
+            color: #2c5f2d;
+        }
+
+        .option-button:hover {
+            background: linear-gradient(135deg, #66bb6a 0%, #42a5f5 100%);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .chat-input-container {
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            background: white;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #a8e6cf;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .chat-input:focus {
+            border-color: #66bb6a;
+        }
+
+        .send-button {
+            background: linear-gradient(135deg, #66bb6a 0%, #42a5f5 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .send-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 187, 106, 0.4);
+        }
+
+        .send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #2c5f2d;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
+        .progress-indicator {
+            background: #e2e8f0;
+            height: 4px;
+            border-radius: 2px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #66bb6a 0%, #42a5f5 100%);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .typing-indicator {
+            display: inline-flex;
+            gap: 4px;
+            padding: 12px 16px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: #66bb6a;
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .chat-container {
+                height: 100vh;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <h2>🏛️ Solicitud de Proveedores</h2>
+            <p>Municipalidad de Vicente López</p>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                ¡Bienvenido/a al sistema de solicitudes de la Municipalidad de Vicente López! 👋
+                <br><br>
+                ¿Qué tipo de solicitud desea realizar?
+                <div class="options-container" id="initialOptions">
+                    <button class="option-button" onclick="selectOption(1)">
+                        🔑 1. Restablecer contraseña
+                    </button>
+                    <button class="option-button" onclick="selectOption(2)">
+                        📋 2. Solicitud de generar proveedor
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input-container">
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    class="chat-input" 
+                    id="userInput" 
+                    placeholder="Escribe tu respuesta..."
+                    onkeypress="handleKeyPress(event)"
+                    disabled
+                >
+                <button class="send-button" id="sendButton" onclick="sendMessage()" disabled>
+                    Enviar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 'initial';
+        let selectedOption = null;
+        let formData = {};
+        
+        const resetPasswordSteps = [
+            { key: 'nombreCompleto', label: 'Nombre y apellido completo' },
+            { key: 'usuario', label: 'Usuario a restablecer' },
+            { key: 'sistema', label: 'Sistema o servicio afectado' },
+            { key: 'direccion', label: 'Dirección y secretaría correspondiente' },
+            { key: 'responsable', label: 'Responsable del área que autoriza la solicitud' },
+            { key: 'telefono', label: 'Teléfono de contacto (interno o celular)' },
+            { key: 'declaracion', label: 'Declaración' }
+        ];
+
+        const proveedorSteps = [
+            { key: 'razonSocial', label: 'Razón social' },
+            { key: 'cuit', label: 'CUIT' },
+            { key: 'domicilio', label: 'Domicilio fiscal' },
+            { key: 'telefono', label: 'Teléfono de contacto' },
+            { key: 'email', label: 'Correo electrónico' },
+            { key: 'rubro', label: 'Rubro o actividad' },
+            { key: 'representante', label: 'Nombre del representante legal' }
+        ];
+
+        let currentSteps = [];
+        let currentStepIndex = 0;
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !document.getElementById('sendButton').disabled) {
+                sendMessage();
+            }
+        }
+
+        function selectOption(option) {
+            selectedOption = option;
+            
+            // Remover botones de opciones iniciales
+            const initialOptions = document.getElementById('initialOptions');
+            if (initialOptions) {
+                initialOptions.remove();
+            }
+
+            // Mostrar selección del usuario
+            const optionText = option === 1 ? '🔑 Restablecer contraseña' : '📋 Solicitud de generar proveedor';
+            addMessage(optionText, 'user');
+
+            // Configurar pasos según la opción
+            if (option === 1) {
+                currentSteps = resetPasswordSteps;
+                setTimeout(() => {
+                    addMessage('Perfecto. Para restablecer su contraseña, necesito que complete los siguientes datos:', 'bot');
+                    setTimeout(() => askNextQuestion(), 500);
+                }, 500);
+            } else {
+                currentSteps = proveedorSteps;
+                setTimeout(() => {
+                    addMessage('Excelente. Para generar un nuevo proveedor, necesito que complete los siguientes datos:', 'bot');
+                    setTimeout(() => askNextQuestion(), 500);
+                }, 500);
+            }
+
+            currentStep = 'collecting';
+            currentStepIndex = 0;
+        }
+
+        function askNextQuestion() {
+            if (currentStepIndex < currentSteps.length) {
+                const step = currentSteps[currentStepIndex];
+                addMessage(`<span class="form-label">${currentStepIndex + 1}. ${step.label}:</span>`, 'bot');
+                enableInput();
+            } else {
+                finishForm();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Guardar respuesta
+            const currentKey = currentSteps[currentStepIndex].key;
+            formData[currentKey] = message;
+
+            // Mostrar mensaje del usuario
+            addMessage(message, 'user');
+            input.value = '';
+            disableInput();
+
+            // Siguiente pregunta
+            currentStepIndex++;
+            setTimeout(() => {
+                if (currentStepIndex < currentSteps.length) {
+                    askNextQuestion();
+                } else {
+                    finishForm();
+                }
+            }, 500);
+        }
+
+        function finishForm() {
+            showTypingIndicator();
+            
+            setTimeout(() => {
+                removeTypingIndicator();
+                
+                const summary = generateSummary();
+                addMessage('✅ <strong>Solicitud completada exitosamente</strong><br><br>' + summary + '<br><br>Su solicitud ha sido registrada y será procesada a la brevedad. Recibirá una confirmación por correo electrónico.', 'bot');
+                
+                setTimeout(() => {
+                    addMessage('¿Desea realizar otra solicitud?', 'bot');
+                    addRestartOptions();
+                }, 1000);
+            }, 2000);
+        }
+
+        function generateSummary() {
+            let summary = '<strong>Resumen de su solicitud:</strong><br><br>';
+            
+            if (selectedOption === 1) {
+                summary += '<strong>Tipo:</strong> Restablecer contraseña<br><br>';
+            } else {
+                summary += '<strong>Tipo:</strong> Generar proveedor<br><br>';
+            }
+
+            currentSteps.forEach((step, index) => {
+                summary += `<strong>${step.label}:</strong> ${formData[step.key]}<br>`;
+            });
+
+            return summary;
+        }
+
+        function addRestartOptions() {
+            const messagesDiv = document.getElementById('chatMessages');
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options-container';
+            optionsDiv.style.marginTop = '10px';
+            optionsDiv.innerHTML = `
+                <button class="option-button" onclick="restartChat()">
+                    🔄 Sí, realizar otra solicitud
+                </button>
+                <button class="option-button" onclick="endChat()">
+                    ✅ No, finalizar
+                </button>
+            `;
+            
+            const lastMessage = messagesDiv.lastElementChild;
+            lastMessage.appendChild(optionsDiv);
+        }
+
+        function restartChat() {
+            formData = {};
+            currentStepIndex = 0;
+            currentStep = 'initial';
+            selectedOption = null;
+            
+            addMessage('Nueva solicitud', 'user');
+            setTimeout(() => {
+                addMessage('¿Qué tipo de solicitud desea realizar?', 'bot');
+                const messagesDiv = document.getElementById('chatMessages');
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options-container';
+                optionsDiv.id = 'initialOptions';
+                optionsDiv.innerHTML = `
+                    <button class="option-button" onclick="selectOption(1)">
+                        🔑 1. Restablecer contraseña
+                    </button>
+                    <button class="option-button" onclick="selectOption(2)">
+                        📋 2. Solicitud de generar proveedor
+                    </button>
+                `;
+                messagesDiv.lastElementChild.appendChild(optionsDiv);
+            }, 500);
+        }
+
+        function endChat() {
+            addMessage('Finalizar', 'user');
+            setTimeout(() => {
+                addMessage('Gracias por utilizar nuestro sistema de solicitudes. ¡Que tenga un excelente día! 👋', 'bot');
+            }, 500);
+        }
+
+        function showTypingIndicator() {
+            const messagesDiv = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot-message';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            messagesDiv.appendChild(typingDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        function addMessage(text, sender) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            messageDiv.innerHTML = text;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function enableInput() {
+            const input = document.getElementById('userInput');
+            const button = document.getElementById('sendButton');
+            input.disabled = false;
+            button.disabled = false;
+            input.focus();
+        }
+
+        function disableInput() {
+            const input = document.getElementById('userInput');
+            const button = document.getElementById('sendButton');
+            input.disabled = true;
+            button.disabled = true;
+        }
+
+        // Log de datos para debugging (puedes enviarlo a tu servidor)
+        window.addEventListener('beforeunload', function() {
+            if (Object.keys(formData).length > 0) {
+                console.log('Datos del formulario:', formData);
+                // Aquí puedes hacer un fetch a tu servidor para guardar los datos
+            }
+        });
+    </script>
+</body>
+</html>
