@@ -13,12 +13,76 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #a8e6cf 0%, #89cff0 50%, #c3b1e1 100%);
+            background: white;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 20px;
+            position: relative;
+        }
+
+        /* Bandas de colores superior e inferior */
+        .color-band {
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 25px;
+            display: flex;
+            z-index: 1000;
+        }
+
+        .color-band.top {
+            top: 0;
+        }
+
+        .color-band.bottom {
+            bottom: 0;
+        }
+
+        .color-stripe {
+            flex: 1;
+            height: 100%;
+        }
+
+        .stripe-1 { background: #2e7d32; }
+        .stripe-2 { background: #66bb6a; }
+        .stripe-3 { background: #7e57c2; }
+        .stripe-4 { background: #b39ddb; }
+        .stripe-5 { background: #42a5f5; }
+        .stripe-6 { background: #81d4fa; }
+
+        /* Imagen en el borde superior izquierdo - TAMAÑO 5cm x 2cm */
+        .side-image {
+            position: fixed;
+            left: 20px;
+            top: 30px; /* Debajo de la banda de colores */
+            z-index: 999;
+            width: 189px;  /* 5cm aprox */
+            height: 76px;  /* 2cm aprox */
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 3px solid white;
+            object-fit: cover; /* Para que la imagen se ajuste al tamaño */
+        }
+
+        /* Para móviles, la imagen se hace más pequeña */
+        @media (max-width: 768px) {
+            .side-image {
+                width: 150px;
+                height: 60px;
+                left: 10px;
+                top: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .side-image {
+                width: 120px;
+                height: 48px;
+                left: 5px;
+                top: 20px;
+            }
         }
 
         .chat-container {
@@ -27,22 +91,61 @@
             height: 700px;
             background: white;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
             display: flex;
             flex-direction: column;
             overflow: hidden;
+            position: relative;
+            z-index: 1;
+            margin: 30px 0;
+            border: 3px solid #000000; /* CONTORNO NEGRO */
         }
 
         .chat-header {
-            background: linear-gradient(135deg, #66bb6a 0%, #42a5f5 100%);
+            background: #7e57c2;
             color: white;
-            padding: 25px 20px;
+            padding: 20px;
             text-align: center;
+            position: relative;
+            border-bottom: 2px solid #000000; /* Línea negra debajo del header */
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            border: 3px solid #000000; /* Borde negro en el logo */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            color: #7e57c2;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #000000; /* Borde negro en logo imagen */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
 
         .chat-header h2 {
             font-size: 20px;
             margin-bottom: 5px;
+            color: white;
         }
 
         .chat-header p {
@@ -78,16 +181,17 @@
         }
 
         .user-message {
-            background: linear-gradient(135deg, #66bb6a 0%, #4caf50 100%);
+            background: #66bb6a;
             color: white;
             margin-left: auto;
             border-bottom-right-radius: 4px;
+            border: 1px solid #000000; /* Borde negro sutil en mensajes usuario */
         }
 
         .bot-message {
             background: white;
             color: #333;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #000000; /* Borde negro en mensajes bot */
             border-bottom-left-radius: 4px;
         }
 
@@ -99,8 +203,8 @@
         }
 
         .option-button {
-            background: linear-gradient(135deg, #a8e6cf 0%, #89cff0 100%);
-            border: 2px solid #66bb6a;
+            background: white;
+            border: 2px solid #000000; /* Borde negro en botones */
             padding: 12px 16px;
             border-radius: 12px;
             cursor: pointer;
@@ -108,18 +212,19 @@
             font-size: 14px;
             font-weight: 500;
             text-align: left;
-            color: #2c5f2d;
+            color: #42a5f5;
         }
 
         .option-button:hover {
-            background: linear-gradient(135deg, #66bb6a 0%, #42a5f5 100%);
+            background: #42a5f5;
             color: white;
             transform: translateX(5px);
+            border-color: #000000;
         }
 
         .chat-input-container {
             padding: 20px;
-            border-top: 1px solid #e2e8f0;
+            border-top: 2px solid #000000; /* Línea negra arriba del input */
             background: white;
         }
 
@@ -132,20 +237,22 @@
         .chat-input {
             flex: 1;
             padding: 12px 16px;
-            border: 2px solid #a8e6cf;
+            border: 2px solid #000000; /* Borde negro en input */
             border-radius: 25px;
             outline: none;
             font-size: 14px;
+            transition: all 0.3s;
         }
 
         .chat-input:focus {
-            border-color: #66bb6a;
+            border-color: #7e57c2;
+            box-shadow: 0 0 0 3px rgba(126, 87, 194, 0.1);
         }
 
         .send-button {
-            background: linear-gradient(135deg, #66bb6a 0%, #42a5f5 100%);
+            background: #66bb6a;
             color: white;
-            border: none;
+            border: 2px solid #000000; /* Borde negro en botón enviar */
             padding: 12px 20px;
             border-radius: 25px;
             cursor: pointer;
@@ -154,19 +261,25 @@
         }
 
         .send-button:hover {
+            background: #7e57c2;
             transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(102, 187, 106, 0.4);
+            box-shadow: 0 5px 15px rgba(126, 87, 194, 0.3);
+            border-color: #000000;
         }
 
         .send-button:disabled {
+            background: #cccccc;
+            border-color: #666666;
             opacity: 0.5;
             cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
         }
 
         .form-label {
             display: block;
             font-weight: 600;
-            color: #2c5f2d;
+            color: #7e57c2;
             margin-bottom: 5px;
             font-size: 13px;
         }
@@ -177,10 +290,11 @@
             border-radius: 2px;
             margin: 10px 0;
             overflow: hidden;
+            border: 1px solid #000000; /* Borde negro en barra de progreso */
         }
 
         .progress-bar {
-            background: linear-gradient(90deg, #66bb6a 0%, #42a5f5 100%);
+            background: #66bb6a;
             height: 100%;
             transition: width 0.3s ease;
         }
@@ -189,6 +303,7 @@
             display: inline-flex;
             gap: 4px;
             padding: 12px 16px;
+            border: 1px solid #000000; /* Borde negro en indicador de typing */
         }
 
         .typing-dot {
@@ -201,10 +316,12 @@
 
         .typing-dot:nth-child(2) {
             animation-delay: 0.2s;
+            background: #7e57c2;
         }
 
         .typing-dot:nth-child(3) {
             animation-delay: 0.4s;
+            background: #42a5f5;
         }
 
         @keyframes typing {
@@ -216,24 +333,79 @@
             }
         }
 
+        .violet-accent {
+            color: #7e57c2;
+            font-weight: 600;
+        }
+
+        .bot-message strong {
+            color: #7e57c2;
+        }
+
         @media (max-width: 600px) {
             .chat-container {
                 height: 100vh;
                 border-radius: 0;
+                margin: 0;
+                border: 3px solid #000000; /* Mantiene borde negro en móvil */
+            }
+            
+            .logo-container {
+                gap: 10px;
+            }
+            
+            .logo, .logo-img {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .color-band {
+                height: 20px;
             }
         }
     </style>
 </head>
 <body>
+    <!-- Bandas de colores -->
+    <div class="color-band top">
+        <div class="color-stripe stripe-1"></div>
+        <div class="color-stripe stripe-2"></div>
+        <div class="color-stripe stripe-3"></div>
+        <div class="color-stripe stripe-4"></div>
+        <div class="color-stripe stripe-5"></div>
+        <div class="color-stripe stripe-6"></div>
+    </div>
+
+    <div class="color-band bottom">
+        <div class="color-stripe stripe-1"></div>
+        <div class="color-stripe stripe-2"></div>
+        <div class="color-stripe stripe-3"></div>
+        <div class="color-stripe stripe-4"></div>
+        <div class="color-stripe stripe-5"></div>
+        <div class="color-stripe stripe-6"></div>
+    </div>
+
+    <!-- Imagen en el borde superior izquierdo - TAMAÑO 5cm x 2cm -->
+    <!-- 
+        REEMPLAZA "tu-imagen.jpg" POR LA RUTA DE TU IMAGEN
+        Tamaño: 189px x 76px (5cm x 2cm)
+    -->
+    <img src="logo-municipalidad.png" alt="Imagen decorativa" class="side-image">
+
     <div class="chat-container">
         <div class="chat-header">
+            <div class="logo-container">
+                <div class="logo">MVL</div>
+                <!-- <img src="logo-municipalidad.png" alt="Logo Municipalidad" class="logo-img"> -->
+            </div>
             <h2>🏛️ Solicitud de Proveedores</h2>
             <p>Municipalidad de Vicente López</p>
         </div>
         
         <div class="chat-messages" id="chatMessages">
             <div class="message bot-message">
-                ¡Bienvenido/a al sistema de solicitudes de la Municipalidad de Vicente López! 👋
+                ¡Bienvenido/a al sistema de solicitudes de la <span class="violet-accent">Municipalidad de Vicente López</span>! 👋
                 <br><br>
                 ¿Qué tipo de solicitud desea realizar?
                 <div class="options-container" id="initialOptions">
@@ -265,6 +437,7 @@
     </div>
 
     <script>
+        // ... (el JavaScript se mantiene igual)
         let currentStep = 'initial';
         let selectedOption = null;
         let formData = {};
@@ -301,17 +474,14 @@
         function selectOption(option) {
             selectedOption = option;
             
-            // Remover botones de opciones iniciales
             const initialOptions = document.getElementById('initialOptions');
             if (initialOptions) {
                 initialOptions.remove();
             }
 
-            // Mostrar selección del usuario
             const optionText = option === 1 ? '🔑 Restablecer contraseña' : '📋 Solicitud de generar proveedor';
             addMessage(optionText, 'user');
 
-            // Configurar pasos según la opción
             if (option === 1) {
                 currentSteps = resetPasswordSteps;
                 setTimeout(() => {
@@ -346,16 +516,13 @@
             
             if (!message) return;
             
-            // Guardar respuesta
             const currentKey = currentSteps[currentStepIndex].key;
             formData[currentKey] = message;
 
-            // Mostrar mensaje del usuario
             addMessage(message, 'user');
             input.value = '';
             disableInput();
 
-            // Siguiente pregunta
             currentStepIndex++;
             setTimeout(() => {
                 if (currentStepIndex < currentSteps.length) {
@@ -495,11 +662,9 @@
             button.disabled = true;
         }
 
-        // Log de datos para debugging (puedes enviarlo a tu servidor)
         window.addEventListener('beforeunload', function() {
             if (Object.keys(formData).length > 0) {
                 console.log('Datos del formulario:', formData);
-                // Aquí puedes hacer un fetch a tu servidor para guardar los datos
             }
         });
     </script>
