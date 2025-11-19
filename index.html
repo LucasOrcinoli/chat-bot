@@ -56,17 +56,16 @@
         .side-image {
             position: fixed;
             left: 20px;
-            top: 30px; /* Debajo de la banda de colores */
+            top: 30px;
             z-index: 999;
-            width: 189px;  /* 5cm aprox */
-            height: 76px;  /* 2cm aprox */
+            width: 189px;
+            height: 76px;
             border-radius: 8px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            border: 3px solid white;
-            object-fit: cover; /* Para que la imagen se ajuste al tamaño */
+            border: 2px solid white;
+            object-fit: cover;
         }
 
-        /* Para móviles, la imagen se hace más pequeña */
         @media (max-width: 768px) {
             .side-image {
                 width: 150px;
@@ -98,7 +97,7 @@
             position: relative;
             z-index: 1;
             margin: 30px 0;
-            border: 3px solid #000000; /* CONTORNO NEGRO */
+            border: 1px solid #666666; /* Borde más fino y menos oscuro */
         }
 
         .chat-header {
@@ -107,7 +106,7 @@
             padding: 20px;
             text-align: center;
             position: relative;
-            border-bottom: 2px solid #000000; /* Línea negra debajo del header */
+            border-bottom: 1px solid #666666; /* Más fino y menos oscuro */
         }
 
         .logo-container {
@@ -128,7 +127,7 @@
             justify-content: center;
             font-weight: bold;
             font-size: 20px;
-            border: 3px solid #000000; /* Borde negro en el logo */
+            border: 1px solid #666666; /* Más fino y menos oscuro */
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
             color: #7e57c2;
         }
@@ -138,7 +137,7 @@
             height: 50px;
             border-radius: 50%;
             object-fit: cover;
-            border: 3px solid #000000; /* Borde negro en logo imagen */
+            border: 1px solid #666666; /* Más fino y menos oscuro */
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
 
@@ -185,13 +184,12 @@
             color: white;
             margin-left: auto;
             border-bottom-right-radius: 4px;
-            border: 1px solid #000000; /* Borde negro sutil en mensajes usuario */
         }
 
         .bot-message {
             background: white;
             color: #333;
-            border: 1px solid #000000; /* Borde negro en mensajes bot */
+            border: 1px solid #cccccc; /* Borde más claro */
             border-bottom-left-radius: 4px;
         }
 
@@ -204,7 +202,7 @@
 
         .option-button {
             background: white;
-            border: 2px solid #000000; /* Borde negro en botones */
+            border: 1px solid #666666; /* Más fino y menos oscuro */
             padding: 12px 16px;
             border-radius: 12px;
             cursor: pointer;
@@ -219,12 +217,12 @@
             background: #42a5f5;
             color: white;
             transform: translateX(5px);
-            border-color: #000000;
+            border-color: #666666;
         }
 
         .chat-input-container {
             padding: 20px;
-            border-top: 2px solid #000000; /* Línea negra arriba del input */
+            border-top: 1px solid #666666; /* Más fino y menos oscuro */
             background: white;
         }
 
@@ -237,7 +235,7 @@
         .chat-input {
             flex: 1;
             padding: 12px 16px;
-            border: 2px solid #000000; /* Borde negro en input */
+            border: 1px solid #666666; /* Más fino y menos oscuro */
             border-radius: 25px;
             outline: none;
             font-size: 14px;
@@ -246,13 +244,13 @@
 
         .chat-input:focus {
             border-color: #7e57c2;
-            box-shadow: 0 0 0 3px rgba(126, 87, 194, 0.1);
+            box-shadow: 0 0 0 2px rgba(126, 87, 194, 0.1);
         }
 
         .send-button {
             background: #66bb6a;
             color: white;
-            border: 2px solid #000000; /* Borde negro en botón enviar */
+            border: 1px solid #666666; /* Más fino y menos oscuro */
             padding: 12px 20px;
             border-radius: 25px;
             cursor: pointer;
@@ -264,12 +262,12 @@
             background: #7e57c2;
             transform: scale(1.05);
             box-shadow: 0 5px 15px rgba(126, 87, 194, 0.3);
-            border-color: #000000;
+            border-color: #666666;
         }
 
         .send-button:disabled {
             background: #cccccc;
-            border-color: #666666;
+            border-color: #999999;
             opacity: 0.5;
             cursor: not-allowed;
             transform: none;
@@ -290,7 +288,6 @@
             border-radius: 2px;
             margin: 10px 0;
             overflow: hidden;
-            border: 1px solid #000000; /* Borde negro en barra de progreso */
         }
 
         .progress-bar {
@@ -303,7 +300,6 @@
             display: inline-flex;
             gap: 4px;
             padding: 12px 16px;
-            border: 1px solid #000000; /* Borde negro en indicador de typing */
         }
 
         .typing-dot {
@@ -347,7 +343,7 @@
                 height: 100vh;
                 border-radius: 0;
                 margin: 0;
-                border: 3px solid #000000; /* Mantiene borde negro en móvil */
+                border: 1px solid #666666;
             }
             
             .logo-container {
@@ -386,18 +382,13 @@
         <div class="color-stripe stripe-6"></div>
     </div>
 
-    <!-- Imagen en el borde superior izquierdo - TAMAÑO 5cm x 2cm -->
-    <!-- 
-        REEMPLAZA "tu-imagen.jpg" POR LA RUTA DE TU IMAGEN
-        Tamaño: 189px x 76px (5cm x 2cm)
-    -->
+    <!-- Imagen en el borde superior izquierdo -->
     <img src="logo-municipalidad.png" alt="Imagen decorativa" class="side-image">
 
     <div class="chat-container">
         <div class="chat-header">
             <div class="logo-container">
                 <div class="logo">MVL</div>
-                <!-- <img src="logo-municipalidad.png" alt="Logo Municipalidad" class="logo-img"> -->
             </div>
             <h2>🏛️ Solicitud de Proveedores</h2>
             <p>Municipalidad de Vicente López</p>
@@ -437,7 +428,6 @@
     </div>
 
     <script>
-        // ... (el JavaScript se mantiene igual)
         let currentStep = 'initial';
         let selectedOption = null;
         let formData = {};
